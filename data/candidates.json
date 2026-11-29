@@ -1,15 +1,35 @@
 {
- "date": "2026-11-23",
+ "date": "2026-11-30",
  "candidates": [
   {
    "brand": "DJI",
    "model": "1000 Mini Plus DY0044",
    "capacity_wh": null,
-   "price": 51718,
+   "price": 51200,
    "shops": 3,
    "adopted": false,
    "reason": "容量(Wh)が読み取れない",
-   "sample_title": "【エントリーで最大全額ポイント還元｜11/25まで】 DJI｜ディージェイアイ ポータブル電源 DJI Power 1000 Mini Plus DY0044 "
+   "sample_title": "DJI｜ディージェイアイ ポータブル電源 DJI Power 1000 Mini Plus DY0044 [リン酸鉄リチウムイオン電池 /9出力 /AC・DC・"
+  },
+  {
+   "brand": "Anker",
+   "model": "Solix C1000 A1761511",
+   "capacity_wh": 1000,
+   "price": 99225,
+   "shops": 2,
+   "adopted": true,
+   "reason": "追加した",
+   "sample_title": "【新品】アンカー Anker Solix C1000 ポータブルパワーステーション A1761511 ブラック 黒 クロ Portable Power Stat"
+  },
+  {
+   "brand": "Anker",
+   "model": "Solix BP1000 Solix",
+   "capacity_wh": 1056,
+   "price": 76686,
+   "shops": 2,
+   "adopted": true,
+   "reason": "追加した",
+   "sample_title": "【ブラック】Anker アンカー Solix BP1000 ポータブル電源拡張バッテリー Solix C1000専用(1056Wh) 急速充電 長寿命 Batt"
   },
   {
    "brand": "AFERIY",
@@ -19,7 +39,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【BF限定クーポン利用で25,870円】aferiy ソーラーパネル af-s200 ソーラーパネル 200W 小型 USB 太陽光パネル ポータブルソーラーパ"
+   "sample_title": "【25%OFFクーポン利用で29,850円】aferiy ソーラーパネル af-s200 ソーラーパネル 200W 小型 USB 太陽光パネル ポータブルソーラ"
   },
   {
    "brand": "AFERIY",
@@ -29,7 +49,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【エントリでP2倍+クーポン利用で41,916円】aferiy ソーラーパネル 400w af-s400a1 折り畳み式 ソーラー充電器 太陽光発電パネル ソー"
+   "sample_title": "【59％OFFクーポン利用で40,918円】aferiy ソーラーパネル 400w af-s400a1 折り畳み式 ソーラー充電器 太陽光発電パネル ソーラーパ"
   },
   {
    "brand": "AFERIY",
@@ -39,7 +59,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【BF限定クーポン利用で171,520円~】AFERIY Haven3600 ポータブル電源 大容量 3840Wh 3600W ポタ電 3000Wh APP対応"
+   "sample_title": "【1800円OFFクーポン利用で171,720円~】AFERIY Haven3600 ポータブル電源 大容量 3840Wh 3600W ポタ電 3000Wh A"
   },
   {
    "brand": "Anker",
@@ -49,7 +69,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【69,910円OFFクーポン 11/25まで】Anker Solix F1200 ポータブル電源1229Wh 蓄電池 ポータブルバッテリー 1.5H満充電 高"
+   "sample_title": "Anker Solix F1200 ポータブル電源1229Wh 蓄電池 ポータブルバッテリー 1.5H満充電 高出力AC(定格1500W) 長寿命10年 急速充"
   },
   {
    "brand": "Anker",
@@ -59,7 +79,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "◆最大6000円CP＋P3倍！！BF限定◆アンカー ポータブル電源 Solix C1000 Portable Power Station A1761521 ベー"
+   "sample_title": "アンカー ポータブル電源 Solix C1000 Portable Power Station A1761521 ベージュ アウトドア キャンプ Anker【転"
   },
   {
    "brand": "Anker",
@@ -69,7 +89,37 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "◆最大6000円CP＋P3倍！！BF限定◆アンカー ポータブル電源 アウトドア 非常用電源 SOLIX C1000 PORTABLE POW Anker【転送不"
+   "sample_title": "アンカー ポータブル電源 アウトドア 非常用電源 SOLIX C1000 PORTABLE POW Anker【転送不可】"
+  },
+  {
+   "brand": "Anker",
+   "model": "Solix PS60 Compact",
+   "capacity_wh": null,
+   "price": 17990,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "Anker Solix PS60 Compact Portable Solar Panel ソーラーパネル60W ソーラーチャージャー 折りたたみ式 持ち運び便"
+  },
+  {
+   "brand": "Anker",
+   "model": "Solix C1000 A17615Z1",
+   "capacity_wh": null,
+   "price": 97000,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "アンカー ポータブル電源 Solix C1000 Portable Power Station 蓄電池 A17615Z1 ダークグレー Anker【転送不可】"
+  },
+  {
+   "brand": "Anker",
+   "model": "Solix C800 Plus A17545Z1",
+   "capacity_wh": null,
+   "price": 59800,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "アンカー ポータブル電源 Anker Solix C800 Plus Portable Power Station A17545Z1 ダークグレー ANKER【"
   },
   {
    "brand": "Anker",
@@ -82,36 +132,6 @@
    "sample_title": "Anker ポータブル電源 ＆ ソーラーパネルセット ／ A1725511 A2438NA1 【TBSショッピング】"
   },
   {
-   "brand": "Anker",
-   "model": "Solix C1000 A17615Z1",
-   "capacity_wh": null,
-   "price": 97000,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "◆最大6000円CP＋P3倍！！BF限定◆アンカー ポータブル電源 Solix C1000 Portable Power Station 蓄電池 A17615Z"
-  },
-  {
-   "brand": "Anker",
-   "model": "Solix PS60 Compact",
-   "capacity_wh": null,
-   "price": 17990,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【7,000円OFFクーポン 11/25まで】Anker Solix PS60 Compact Portable Solar Panel ソーラーパネル60W "
-  },
-  {
-   "brand": "Anker",
-   "model": "Solix C800 Plus A17545Z1",
-   "capacity_wh": null,
-   "price": 59800,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "◆最大6000円CP＋P3倍！！BF限定◆アンカー ポータブル電源 Anker Solix C800 Plus Portable Power Station A"
-  },
-  {
    "brand": "BLUETTI",
    "model": "B300K",
    "capacity_wh": null,
@@ -119,13 +139,13 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【クーポン利用で137,970円 11/18から】BLUETTI ポータブル電源 蓄電池 B300K 大容量 家庭用 2764.8Wh ソーラーパネル 増設バッ"
+   "sample_title": "【クーポン利用で137,970円 12/1~】BLUETTI ポータブル電源 蓄電池 B300K 大容量 家庭用 2764.8Wh ソーラーパネル 増設バッテリ"
   },
   {
    "brand": "BLUETTI",
    "model": "Elite 200 V2 2",
    "capacity_wh": null,
-   "price": 100900,
+   "price": 101900,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
@@ -155,11 +175,11 @@
    "brand": "DJI",
    "model": "1000 Mini White DY0050",
    "capacity_wh": null,
-   "price": 43526,
+   "price": 40224,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【エントリーで最大全額ポイント還元｜11/25まで】 DJI｜ディージェイアイ ポータブル電源 DJI POWER 1000 Mini White DY0050"
+   "sample_title": "DJI｜ディージェイアイ ポータブル電源 DJI POWER 1000 Mini White DY0050"
   },
   {
    "brand": "Dabbsson",
@@ -169,17 +189,17 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【時間限定★P2倍+クーポン利用で126,000円】【大容量】【 2300plus 2330Wh 2200W】Dabbsson 2330Wh ポータブル電源 車"
+   "sample_title": "【先行SALE限定★クーポン利用で126,000円】【大容量】【 2300plus 2330Wh 2200W】Dabbsson 2330Wh ポータブル電源 車"
   },
   {
    "brand": "Dabbsson",
    "model": "DBS2100Pro AC2400W DC USB",
    "capacity_wh": 2150,
-   "price": 122170,
+   "price": 120946,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】【★大容量★2100Pro 2150Wh 2400W】Dabbsson 2150Wh ポータブル電源 大容量&高出力 D"
+   "sample_title": "【先行SALE限定★クーポン利用で120,946円】【大容量★2100Pro 2150Wh 2400W】Dabbsson 2150Wh ポータブル電源 大容量&"
   },
   {
    "brand": "Dabbsson",
@@ -189,17 +209,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】Dabbsson 3000Wh容量拡張バッテリー DBS2300PlusやDBS2300ポータブル電源専用 単独使用不可"
-  },
-  {
-   "brand": "Dabbsson",
-   "model": "AC2400W DC USB AC+",
-   "capacity_wh": 4300,
-   "price": 377800,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】Dabbsson ポータブル電源DBS2100Pro+容量拡張バッテリー セット 4300Wh | 2400W EV用半"
+   "sample_title": "【☆先行SALE限定価額☆】Dabbsson 3000Wh容量拡張バッテリー DBS2300PlusやDBS2300ポータブル電源専用 単独使用不可 大容量 L"
   },
   {
    "brand": "Dabbsson",
@@ -209,7 +219,17 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】【 1400Pro 1382Wh 2400W】【EVレベルの最速充電速度】Dabbsson ポータブル電源セット EV用"
+   "sample_title": "【☆先行SALE限定価額☆】【 1400Pro 1382Wh 2400W】【EVレベルの最速充電速度】Dabbsson ポータブル電源セット EV用半固体リン酸"
+  },
+  {
+   "brand": "Dabbsson",
+   "model": "AC2400W DC USB AC+",
+   "capacity_wh": 4300,
+   "price": 234000,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "Dabbsson ポータブル電源DBS2100Pro+容量拡張バッテリー セット 4300Wh | 2400W EV用半固体リン酸鉄リチウム 15年長寿命 AC"
   },
   {
    "brand": "Dabbsson",
@@ -219,7 +239,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】【 1000Pro 1024Wh 2000W】Dabbsson 1024Wh ポータブル電源セット DBS1000Pro"
+   "sample_title": "【☆先行SALE限定価額☆】【 1000Pro 1024Wh 2000W】Dabbsson 1024Wh ポータブル電源セット DBS1000Pro 半固体リン"
   },
   {
    "brand": "Dabbsson",
@@ -229,37 +249,27 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【時間限定★P2倍+クーポン利用で126,000円】【2300plus 2330Wh 2200W】Dabbsson ポータブル電源 大容量 電池 EV半固体リン"
+   "sample_title": "【先行SALE限定★クーポン利用で126,000円】【2300plus 2330Wh 2200W】Dabbsson ポータブル電源 大容量 電池 EV半固体リン"
   },
   {
-   "brand": "Dabbsson",
-   "model": "DBS1300+120W EPS",
-   "capacity_wh": 330,
-   "price": 98484,
+   "brand": "EENOUR",
+   "model": "H3000iS H2500iS",
+   "capacity_wh": null,
+   "price": 84900,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー期限限定★P2倍★】【DBS1300 330Wh 1200W＋120W】Dabbsson 1330Wh ポータブル電源 セット DBS130"
+   "sample_title": "【30日当日限り★特別価格84,900円～】楽天10冠 EENOUR イーノウ 発電機 H3000iS H2500iS 2500W/3000W ガソリン発電機 "
   },
   {
    "brand": "EENOUR",
    "model": "DK4500iAEFI",
    "capacity_wh": null,
-   "price": 179900,
+   "price": 189900,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価179,900円＆P10倍】楽天100冠 EENOUR 発電機 DK4500iAEFI イーノウ インジェクション発電機 電子制御"
-  },
-  {
-   "brand": "EENOUR",
-   "model": "DK4000iAPS",
-   "capacity_wh": null,
-   "price": 139900,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価139,900円】楽天100冠 EENOUR 発電機 イーノウ DK4000iAPS インバーター 発電機 防災推奨品 最大400"
+   "sample_title": "【30日当日限り★特別価格189,900円】楽天100冠 EENOUR 発電機 DK4500iAEFI イーノウ インジェクション発電機 電子制御燃料噴射式 最"
   },
   {
    "brand": "EENOUR",
@@ -269,17 +279,17 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価114,900円＆P10倍】楽天80冠 EENOUR LPガス/ガソリン両用 発電機 イーノウ インバーター 防災 DK3000i"
+   "sample_title": "【30日当日限り★特別価格114,900円】楽天80冠 EENOUR LPガス/ガソリン両用 発電機 イーノウ インバーター 防災 DK3000iSDF 最大3"
   },
   {
    "brand": "EENOUR",
-   "model": "DK3000iS DK2500iS 2.5kVA",
+   "model": "DK4000iAPS",
    "capacity_wh": null,
-   "price": 74900,
+   "price": 139900,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【DEAL10%還元＆ブラックフライデー限定！特価74,900円～】楽天100冠 EENOUR DK3000iS DK2500iS イーノウ 発電機 最大3.2"
+   "sample_title": "【30日当日限り★特別価格139,900円】楽天100冠 EENOUR 発電機 イーノウ DK4000iAPS インバーター 発電機 最大4000W セル 発電"
   },
   {
    "brand": "EENOUR",
@@ -289,57 +299,17 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価169,900円】楽天30冠 EENOUR LPガス/ガソリン両用 発電機 DK4000iEDF イーノウ インバーター 3500"
+   "sample_title": "【30日当日限り★特別価格169,900円】楽天30冠 EENOUR LPガス/ガソリン両用 発電機 DK4000iEDF イーノウ インバーター 3500W "
   },
   {
    "brand": "EENOUR",
-   "model": "H3000iS H2500iS",
+   "model": "DK3000iS DK2500iS 2.5kVA",
    "capacity_wh": null,
-   "price": 79900,
+   "price": 74900,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価79,900円～】楽天10冠 EENOUR イーノウ 発電機 H3000iS H2500iS 2500W/3000W ガソリン発電"
-  },
-  {
-   "brand": "EENOUR",
-   "model": "H4000iEDF AC DC USB",
-   "capacity_wh": null,
-   "price": 159900,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価159,900円&P10倍】楽天10冠 EENOUR 発電機 H4000iEDF イーノウ LPガス/ガソリン両用 インバーター "
-  },
-  {
-   "brand": "EENOUR",
-   "model": "H3000iSDF",
-   "capacity_wh": null,
-   "price": 119900,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価119,900円】EENOUR 発電機 H3000iSDF イーノウ LPガス/ガソリン両用 インバーター 発電機 デュアル燃料 "
-  },
-  {
-   "brand": "EENOUR",
-   "model": "H4000iE AC DC USB",
-   "capacity_wh": null,
-   "price": 129900,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価129,900円&P10倍】楽天30冠 EENOUR 発電機 H4000iE イーノウ ガソリン発電機 インバーター 発電機ポータ"
-  },
-  {
-   "brand": "EENOUR",
-   "model": "GT4700iO-3",
-   "capacity_wh": null,
-   "price": 56900,
-   "shops": 1,
-   "adopted": false,
-   "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【ブラックフライデー限定！特価56,900円＆P5倍】楽天100冠 EENOUR イーノウ 発電機 GT4700iO-3 スタンダード 3800Wインバーター "
+   "sample_title": "【30日当日限り★特別価格74,900円～】楽天100冠 EENOUR DK3000iS DK2500iS イーノウ 発電機 最大3.2kVA 2.5kVA 低"
   },
   {
    "brand": "EENOUR",
@@ -349,7 +319,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【5,000円OFFクーポン+P10倍付き】EENOUR 2way 発電機 ガスボンベ式 発電機 ガソリン 発電機 700W/1800W インバーター 発電機 "
+   "sample_title": "EENOUR 2way 発電機 ガスボンベ式 発電機 ガソリン 発電機 700W/1800W インバーター 発電機 家庭用 2種燃料 ハイブリッド発電機 家庭用"
   },
   {
    "brand": "EENOUR",
@@ -362,6 +332,16 @@
    "sample_title": "EENOUR 発電機 ガソリン 発電機 カセットガス インバーター 発電機 ガソリン 700W/1800W ガスボンベ式 発電機 家庭用 2種燃料 ハイブリッド"
   },
   {
+   "brand": "EENOUR",
+   "model": "GT4700iO-3",
+   "capacity_wh": null,
+   "price": 56900,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "【30日当日限り★特別価格56,900円&P5倍】楽天100冠 EENOUR イーノウ 発電機 GT4700iO-3 スタンダード 3800Wインバーター 発電"
+  },
+  {
    "brand": "EcoFlow",
    "model": "IP68",
    "capacity_wh": null,
@@ -369,7 +349,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【クーポン利用で76,890円 11/18~】EcoFlow ソーラーパネル 400W 軽量両面ソーラーパネル　充電器 太陽光発電 太陽光パネル ソーラーチャー"
+   "sample_title": "【クーポン利用で76,890円 11/28~】EcoFlow ソーラーパネル 400W 軽量両面ソーラーパネル　充電器 太陽光発電 太陽光パネル ソーラーチャー"
   },
   {
    "brand": "FOSSiBOT",
@@ -379,17 +359,17 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選でP最大100％バック【45%ポイントバック ★1024Wh★】APP対応★FOSSiBOT ポータブル電源 1200W リン酸鉄 4000回サイクル 10"
+   "sample_title": "【60%OFFクーポンで55,920円★1024Wh★】APP対応★FOSSiBOT ポータブル電源 1200W リン酸鉄 4000回サイクル 1024Wh 急"
   },
   {
    "brand": "FOSSiBOT",
    "model": "F7200",
    "capacity_wh": 5222,
-   "price": 658980,
+   "price": 514980,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選で最大100％pt【在庫一掃 限定クーポンで515,980円】FOSSiBOTポータブル電源F7200 5222.4Wh リン酸鉄 7200W 安心の超大容"
+   "sample_title": "【在庫一掃 限定価格で514,980円】FOSSiBOTポータブル電源F7200 5222.4Wh リン酸鉄 7200W 安心の超大容量 高出力 6500サイク"
   },
   {
    "brand": "FOSSiBOT",
@@ -399,37 +379,37 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選でP最大100％バック【限定クーポン利用で80,800円！★1024Wh+200W★】FOSSiBOT ポータブル電源 1024Wh+ソーラーパネル200W"
+   "sample_title": "【限定クーポン利用で80,800円！★1024Wh+200W★】FOSSiBOT ポータブル電源 1024Wh+ソーラーパネル200W セット リン酸鉄 400"
   },
   {
    "brand": "FOSSiBOT",
    "model": "F1800",
    "capacity_wh": 1024,
-   "price": 139800,
+   "price": 55800,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選でP最大100％バック【57％OFFクーポンで81,614円！1500W+200W】FOSSiBOT F1800 ポータブル電源 1024Wh 定格1500"
+   "sample_title": "【1500W+200W】FOSSiBOT F1800 ポータブル電源 1024Wh 定格1500W 高出力 ソーラーパネル 200W セット APP対応 大容量"
   },
   {
    "brand": "FOSSiBOT",
    "model": "FB3840",
    "capacity_wh": 3840,
-   "price": 199980,
+   "price": 158980,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "楽天1位 抽選で最大100％pt【限定クーポン利用で147,700円！★FB3840★】FOSSiBOT FB3840 エクストラバッテリー 拡張バッテリー 3"
+   "sample_title": "楽天1位【★FB3840★】FOSSiBOT FB3840 エクストラバッテリー 拡張バッテリー 3840Wh 拡張で最大11,520Wh ポータブル電源 リン"
   },
   {
    "brand": "FOSSiBOT",
    "model": "F300DC",
    "capacity_wh": 288,
-   "price": 34990,
+   "price": 16990,
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選で最大100％pt【17,285円相当！限定クーポン&P5倍！】FOSSiBOT F300DC ポータブル電源 288Wh ストラップ付 小型軽量 モバイル"
+   "sample_title": "FOSSiBOT F300DC ポータブル電源 288Wh ストラップ付 小型軽量 モバイルバッテリー 90000mAh 2.66kg 最短1.1H満充電 デュ"
   },
   {
    "brand": "FOSSiBOT",
@@ -439,7 +419,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "抽選で最大100％pt【45%ポイントバック！】FOSSiBOT FAC580 走行充電器 580W カーチャージャー 6倍速充電 高出力 安定性 ポータブル電"
+   "sample_title": "【限定クーポン利用で24,900円&P3倍！】FOSSiBOT FAC580 走行充電器 580W カーチャージャー 6倍速充電 高出力 安定性 ポータブル電源"
   },
   {
    "brand": "Goal Zero",
@@ -479,7 +459,37 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【クーポン利用で24,360円 11/25 23:59まで】Jackeryソーラーパネル100W Jackery SolarSaga 100 ソーラーチャージャ"
+   "sample_title": "【クーポン利用で24,360円 11/29 00:00から】Jackeryソーラーパネル100W Jackery SolarSaga 100 ソーラーチャージャ"
+  },
+  {
+   "brand": "Jackery",
+   "model": "SolarSaga200",
+   "capacity_wh": 240,
+   "price": 86600,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "【クーポン利用で60,620円 11/29 00:00から】Jackery ソーラーパネル200W Jackery SolarSaga200 IP67防水防塵E"
+  },
+  {
+   "brand": "Jackery",
+   "model": "Explorer 100 D",
+   "capacity_wh": null,
+   "price": 17900,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "Jackery Explorer 100 D モバイルバッテリー リン酸鉄 96Wh 158W ポータブル電源 小型 USB出力 飛行機に持ち込みが可能 防災グ"
+  },
+  {
+   "brand": "Jackery",
+   "model": "SolarSaga 40Air",
+   "capacity_wh": null,
+   "price": 17900,
+   "shops": 1,
+   "adopted": false,
+   "reason": "出品店舗が1店のみ（2店以上必要）",
+   "sample_title": "【クーポン利用で12,530円 11/29 00:00から】Jackery SolarSaga 40Air ソーラーパネル タブレットサイズ 折り畳み式 スマホ"
   },
   {
    "brand": "PowerArQ",
@@ -489,7 +499,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【クーポン利用で32,310円！18日0時〜】＜MONOQLO★A評価受賞＞ PowerArQ Solar 120W ソーラーパネル 折り畳み 防水 IP65 "
+   "sample_title": "【クーポン利用で32,310円！30日0時〜】＜MONOQLO★A評価受賞＞ PowerArQ Solar 120W ソーラーパネル 折り畳み 防水 IP65 "
   },
   {
    "brand": "PowerArQ",
@@ -499,7 +509,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "【クーポン利用で47,520円！18日0時〜】＜高評価★4.42＞PowerArQ Solar 210W ソーラーパネル 折り畳み ETFE ソーラー充電器 太"
+   "sample_title": "【クーポン利用で47,520円！30日0時〜】＜高評価★4.42＞PowerArQ Solar 210W ソーラーパネル 折り畳み ETFE ソーラー充電器 太"
   },
   {
    "brand": "VTOMAN",
@@ -539,7 +549,7 @@
    "shops": 1,
    "adopted": false,
    "reason": "出品店舗が1店のみ（2店以上必要）",
-   "sample_title": "VTOMAN VS110ソーラーパネル 110W 折りたたみ ソーラーチャージャー ソーラー充電器 太陽光パネル ETFE素材 23%高変換効率 単結晶 小型 "
+   "sample_title": "VTOMAN VS110 ソーラーパネル 110W 折りたたみ ソーラーチャージャー ソーラー充電器 太陽光パネル ETFE素材 23%高変換効率 単結晶 小型"
   },
   {
    "brand": "Yoshino",
@@ -582,6 +592,6 @@
    "sample_title": "【★東証上場の安心企業】国内正規品 ZENDURE 200W 折り畳み式ソーラーパネル ZD200SP-BK【送料無料】【smtb-u】"
   }
  ],
- "added": 0,
+ "added": 2,
  "removed_duplicates": []
 }
