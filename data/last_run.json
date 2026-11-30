@@ -1,6 +1,6 @@
 {
- "date": "2026-11-30",
- "products": 182,
+ "date": "2026-12-01",
+ "products": 184,
  "rakuten_ok": 77,
  "kakaku_ok": 49,
  "amazon_ok": 0,
@@ -19,8 +19,8 @@
   "HTTPError: HTTP Error 400: Bad Request {\"error_description\":\"API Configuration not found\",\"error\":\"wrong_parameter\"}",
   "HTTPError: HTTP Error 400: Bad Request {\"error_description\":\"keyword is not valid\",\"error\":\"wrong_parameter\"}"
  ],
- "discontinued": 37,
- "provisional": 0,
- "images_from_rakuten": 135,
+ "discontinued": 36,
+ "provisional": 2,
+ "images_from_rakuten": 137,
  "paapi_set": false
 }
