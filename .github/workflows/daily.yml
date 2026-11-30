@@ -68,4 +68,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - uses: actions/deploy-pages@v4
+      # deploy-pages は直前にアップロードした成果物を見つけられず落ちることがある（GitHub側の一時不具合）
+      # 失敗したら60秒待ってもう一度だけ公開し直す
+      - name: Deploy to Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retry
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy to Pages (retry)
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
