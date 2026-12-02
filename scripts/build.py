@@ -119,9 +119,14 @@ index_html = tpl.replace('__DATA__', json.dumps(prods, ensure_ascii=False, separ
 N = len(prods)
 index_html = index_html.replace('__N__', str(N))
 SITE_NAME = 'ポタ電カタログ'
-INDEX_TITLE = f'ポータブル電源 比較{N}機種｜Wh単価・保証・辛口レビュー｜{SITE_NAME}'
-INDEX_DESC = (f'日本で買えるポータブル電源{N}機種を横断比較。容量・Wh単価・メーカー保証・セール時最安値を一覧で並べ、'
-              'レビューを読み込んだ編集部の辛口採点（100点満点）つき。価格は毎日自動更新。')
+NB = len({p['brand'] for p in prods})
+INDEX_TITLE = f'ポータブル電源 比較｜日本で買える{N}機種のWh単価・保証・辛口評価｜{SITE_NAME}'
+INDEX_DESC = (f'日本で買えるポータブル電源（ポタ電）{N}機種・{NB}ブランドを、容量・Wh単価・メーカー保証・セール時最安値で一覧比較。'
+              'Amazon・楽天・価格.comの価格を毎日自動更新。レビューを読み込んだ辛口の総合評価（100点満点）と、'
+              '防災・車中泊・キャンプなど用途別ランキングつき。')
+# テンプレートの <title> と description もここで決めた文に揃える（数字はデータから）
+index_html = re.sub(r'<title>.*?</title>', lambda m: f'<title>{html.escape(INDEX_TITLE)}</title>', index_html, count=1)
+index_html = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{html.escape(INDEX_DESC, quote=True)}">', index_html, count=1)
 ld_site = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE + '/',
            "description": INDEX_DESC, "inLanguage": "ja",
            "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE + '/'}}
@@ -265,7 +270,7 @@ def product_page(i, p):
 <p class="summ" style="margin:0 0 8px">{e(rv.get('summary'))}</p>
 <div class="pc"><ul class="p">{''.join(f'<li>{e(x)}</li>' for x in rv.get('pros', []))}</ul><ul class="n">{''.join(f'<li>{e(x)}</li>' for x in rv.get('cons', []))}</ul></div></section>
 <section class="msec"><h2 style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:var(--muted);font-family:var(--mono)">天の声が気になったレビュー</h2>
-{''.join(f'<div class="flag {"f1" if f["level"]=="致命的" else "f2"}"><b>{e(f["level"])}</b>{e(f["text"])}<small>{e(f["source"])}</small></div>' for f in rv.get('flagged', [])) or '<p class="rvs" style="margin:0">致命的・要注意に該当するレビューは確認できなかった。</p>'}{CRITDEF}</section>
+{''.join(f'<div class="flag {"f1" if f["level"]=="致命的" else "f2"}"><b>{e(f["level"])}</b>{e(f["text"])}<small>{e(f["source"])}</small></div>' for f in rv.get('flagged', [])) or '<p class="rvs" style="margin:0">致命的・要注意に該当するレビューは確認できなかった。</p>'}<p class="rvs" style="margin:8px 0 0;font-size:12px">「致命的」「要注意」の判定基準は<a href="{SITE}/policy/">採点と掲載の方針</a>にまとめています。</p></section>
 {('<section class="msec"><h2 style="margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:var(--muted);font-family:var(--mono)">Amazonレビュー抜粋（低評価・最新）</h2><div class="rvs">' + ''.join(f'<div><span class="st">★{s.get("s") or "-"}</span>{e(s.get("t"))}<span class="dt">{e(s.get("d"))}{"・購入済み" if s.get("v") else ""}</span><br>{e(s.get("b"))}</div>' for s in rv.get('amazon_samples', [])) + '</div></section>') if rv.get('amazon_samples') else ''}
 <div class="macts"><a class="btn am" href="{e(amz)}" target="_blank" rel="nofollow noopener sponsored">Amazonで見る</a><a class="btn" href="{e(rak)}" target="_blank" rel="nofollow noopener sponsored">楽天で探す</a>{f'<a class="btn" href="{e(p["official_url"])}" target="_blank" rel="noopener">公式サイト</a>' if p.get('official_url') else ''}<a class="btn" href="{SITE}/">他の機種と比較する</a></div>
 </div></article>

@@ -371,6 +371,32 @@ for b, xs in BRANDS.items():
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p['_fn'], "url": f"{SITE}/p/{p['_slug']}/"} for i, p in enumerate(xs)]}]))
     new_urls.append((url, TODAY))
 
+# ---------- 採点と掲載の方針（判定基準を全機種ページに重複して載せず、ここ1ページにまとめる） ----------
+_purl = f'{SITE}/policy/'
+_pcr = [('ポタ電カタログ', f'{SITE}/'), ('採点と掲載の方針', _purl)]
+_pb = (crumbs_html(_pcr) + '<article class="art">'
+       '<h1>採点と掲載の方針</h1>'
+       f'<p>ポタ電カタログは、日本で新品購入できるポータブル電源{N}機種を同じ物差しで比べるためのサイトです。'
+       'このページでは、価格の取り方、総合評価（天の声）の付け方、「致命的」「要注意」として取り上げるレビューの基準をまとめています。</p>'
+       '<h2>価格について</h2><p>Amazon・楽天・価格.comの価格を毎朝自動で取得し、もっとも安い価格を「実売」として表示しています。'
+       'Wh単価は「実売価格 ÷ 容量（Wh）」です。「セール最安」は公式セール・価格.comの推移・過去の取得値などで確認できた最安値で、'
+       '現在価格が最安値と同水準のときは「いま最安値」と表示します。価格は取得時点のもので変動します。</p>'
+       '<h2>総合評価（天の声）について</h2><p>編集部が購入者レビューを横断して読み、仕様・価格・保証・サポートの評判・不具合報告を突き合わせて付けた100点満点の辛口採点です。'
+       '基礎点に、長く売られ続けている機種への「継続販売」の加点と、200V出力・大型ソーラー入力・急速充電・拡張バッテリー・UPS・長寿命電池・長期保証などの「機能」の加点（上限6点）を足しています。'
+       '内訳は各機種ページに表示しています。</p>'
+       '<h2>「致命的」「要注意」の判定基準</h2>'
+       + CRITDEF.replace('<details class="crit-def">', '<details class="crit-def" open>') +
+       '<h2>広告について</h2><p>本サイトのリンクにはアフィリエイトリンクを含みます。Amazonのアソシエイトとして、ポタ電カタログは適格販売により収入を得ています。'
+       '広告の有無で掲載順や採点を変えることはありません。</p>'
+       f'<div class="rel"><h2>用途別ランキング</h2>{guide_nav()}</div>'
+       f'<p><a class="btn" href="{SITE}/">全{N}機種を条件で絞り込んで比較する →</a></p></article>')
+os.makedirs(os.path.join(ROOT, 'docs', 'policy'), exist_ok=True)
+open(os.path.join(ROOT, 'docs', 'policy', 'index.html'), 'w', encoding='utf-8').write(
+    page('採点と掲載の方針｜ポタ電カタログ',
+         f'ポタ電カタログの価格の取り方、総合評価（天の声・100点満点）の付け方、「致命的」「要注意」として取り上げるレビューの判定基準をまとめています。',
+         _purl, _pb, [crumbs_ld(_pcr)]))
+new_urls.append((_purl, TODAY))
+
 # ---------- 機種ページに関連リンクを差し込む ----------
 def related(p):
     same = [q for q in BRANDS[p['brand']] if q is not p and not q.get('discontinued')]
@@ -420,6 +446,11 @@ _seo = (f'<section class="art" style="max-width:none;padding:24px 0 0"><style>{E
         f'<div class="rel"><h2>ブランドから探す</h2>{brand_nav()}</div>'
         f'<div class="rel"><h2>全{N}機種の一覧</h2><div class="allp">{_all}</div></div></section>')
 _ih = _ih.replace('</main>', _seo + '</main>', 1)
+_entr = ('<nav class="toplinks" aria-label="用途別ランキング" style="margin:0 0 14px;font-size:13px">'
+         '<b style="margin-right:8px">用途別ランキング：</b>' +
+         '・'.join(f'<a href="{SITE}/guide/{g["slug"]}/">{_e(g["short"])}</a>' for g in GUIDES) +
+         f'　／　<a href="{SITE}/guide/">ランキング一覧</a>　<a href="{SITE}/policy/">採点の方針</a></nav>')
+_ih = _ih.replace('<div class="rhead">', _entr + '<div class="rhead">', 1)
 open(_ip, 'w', encoding='utf-8').write(_ih)
 
 # ---------- sitemap（lastmod は価格が最後に動いた日） ----------
@@ -435,8 +466,27 @@ def last_change(i):
         prev = v
     return last or TODAY
 
-sm = [(f'{SITE}/', TODAY)] + new_urls + [(f"{SITE}/p/{p['_slug']}/", last_change(p['_i'])) for p in prods]
+# 機種ページの作り（テンプレート）を変えた日。これより古い lastmod は出さない（中身が実際に変わっているため）
+PAGE_REV = '2026-12-03'
+sm = [(f'{SITE}/', TODAY)] + new_urls + [(f"{SITE}/p/{p['_slug']}/", max(last_change(p['_i']), PAGE_REV)) for p in prods]
 open(os.path.join(ROOT, 'docs', 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod></url>\n' for u, m in sm) + '</urlset>\n')
 print(f'SEO: guide {len(GUIDES)}本 + brand {len(BRANDS)}本 + 機種ページ関連リンク + sitemap {len(sm)}URL')
+
+# ---------- アクセス計測（Cloudflare Web Analytics・Cookieなし）を全ページに入れる ----------
+CF_BEACON = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
+             "data-cf-beacon='{\"token\": \"e16625ac6f264066851fa9587d8f2b86\"}'></script>")
+_nb = 0
+for _dp, _dn, _fn in os.walk(os.path.join(ROOT, 'docs')):
+    for _f in _fn:
+        if not _f.endswith('.html'):
+            continue
+        _fp = os.path.join(_dp, _f)
+        _h = open(_fp, encoding='utf-8').read()
+        if 'cloudflareinsights.com/beacon' in _h or '</body>' not in _h:
+            continue
+        _h = _h.replace('</body>', CF_BEACON + '</body>', 1)
+        open(_fp, 'w', encoding='utf-8').write(_h)
+        _nb += 1
+print(f'計測タグ: {_nb}ページ')
