@@ -397,6 +397,9 @@ open(os.path.join(ROOT, 'docs', 'policy', 'index.html'), 'w', encoding='utf-8').
          _purl, _pb, [crumbs_ld(_pcr)]))
 new_urls.append((_purl, TODAY))
 
+# ---------- セール割引率ランキング（/sale/） ----------
+exec(open(os.path.join(ROOT, 'scripts', 'build_sale.py'), encoding='utf-8').read())
+
 # ---------- 機種ページに関連リンクを差し込む ----------
 def related(p):
     same = [q for q in BRANDS[p['brand']] if q is not p and not q.get('discontinued')]
@@ -449,8 +452,8 @@ _ih = _ih.replace('</main>', _seo + '</main>', 1)
 _entr = ('<nav class="toplinks" aria-label="用途別ランキング" style="margin:0 0 14px;font-size:13px">'
          '<b style="margin-right:8px">用途別ランキング：</b>' +
          '・'.join(f'<a href="{SITE}/guide/{g["slug"]}/">{_e(g["short"])}</a>' for g in GUIDES) +
-         f'　／　<a href="{SITE}/guide/">ランキング一覧</a>　<a href="{SITE}/policy/">採点の方針</a></nav>')
-_ih = _ih.replace('<div class="rhead">', _entr + '<div class="rhead">', 1)
+         f'　／　<a href="{SITE}/sale/">割引率ランキング</a>　<a href="{SITE}/guide/">ランキング一覧</a>　<a href="{SITE}/policy/">採点の方針</a></nav>')
+_ih = _ih.replace('<div class="rhead">', SALE_TOP_BOX + _entr + '<div class="rhead">', 1)
 open(_ip, 'w', encoding='utf-8').write(_ih)
 
 # ---------- sitemap（lastmod は価格が最後に動いた日） ----------
