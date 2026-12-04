@@ -166,6 +166,15 @@ def _sale_card(n, p):
             f'<div class="sp">総合評価 <span class="sc">{_score(p)}点</span>　{_e(t.get("verdict"))}</div>'
             f'<div class="sp">{shop}<a href="{url}">レビューと価格の推移を見る →</a></div></div></div>')
 
+# セールごとの特設ページ（/sale/<slug>/）。失敗しても既存ページは作り続ける
+EV_HUB_HTML = EV_TOP_HTML = ''
+try:
+    exec(open(os.path.join(ROOT, 'scripts', 'build_sale_events.py'), encoding='utf-8').read())
+except Exception as _ev_err:
+    import traceback
+    traceback.print_exc()
+    print('SALE EVENTS: 特設ページの生成に失敗（/sale/ は特設ページなしで続行）:', _ev_err)
+
 _sale_name = SEASON or '今週'
 SALE_H1 = f'{SEASON}　ポータブル電源 割引率ランキング（本当に安い順）' if SEASON else 'ポータブル電源 値下がりランキング（本当に安い順）'
 _surl = f'{SITE}/{SALE_PATH}/'
@@ -176,7 +185,7 @@ _fresh = (f'<div class="fresh"><b>価格を取った日時：{CRAWL_DAY[:4]}年{
           f'セール価格は時間や在庫で変わります。買う前に必ず販売ページで今の価格をご確認ください。</div>')
 if STALE:
     _sbody = (crumbs_html(_scr) + f'<article class="art"><h1>{_e(SALE_H1)}</h1>'
-              f'<p class="warn">価格データの更新が止まっているため（最後に取れたのは{_md(CRAWL_DAY)}）、いまは割引率ランキングを出していません。更新が戻ると自動で再開します。</p></article>')
+              f'<p class="warn">価格データの更新が止まっているため（最後に取れたのは{_md(CRAWL_DAY)}）、いまは割引率ランキングを出していません。更新が戻ると自動で再開します。</p>' + EV_HUB_HTML + '</article>')
 else:
     _how = ('<h2>このランキングの決め方</h2><ul>'
             '<li><b>「〇%OFF」の基準は定価ではなく「いつもの売値」</b>：セールの「〇%OFF」は、ふだん誰も払っていない定価から計算されていることがよくあります。'
@@ -191,12 +200,12 @@ else:
         p0 = SALE_BUY[0]
         _top_txt = f'いま一番値下がり幅が大きいのは<b>{_e(p0["_fn"])}</b>で、いつもの売値より<b>{_pct(p0["_sale"]["disc"])}</b>安くなっています。'
     _sbody = (crumbs_html(_scr) + '<article class="art">'
-              f'<h1>{_e(SALE_H1)}</h1><div class="upd">最終更新：{TODAY}・ポタ電カタログ編集部</div>' + _fresh +
+              f'<h1>{_e(SALE_H1)}</h1><div class="upd">最終更新：{TODAY}・ポタ電カタログ編集部</div>' + _fresh + (f'<div class="sbar">{EV_TOP_HTML}<a class="go" href="#sale-events">セールごとの特設ページ・次の予定 ↓</a></div>' if EV_TOP_HTML else '') +
               f'<p>{_e(_sale_name)}の「〇%OFF」をそのまま信じず、<b>ふだんの実売価格と過去のセール最安値</b>を物差しにして、本当に今が買いどきのポータブル電源だけを並べました。'
               f'掲載{N}機種のうち、毎日の価格記録がそろっている販売中の{_n_checked}機種をチェックし、条件を満たしたのは<b>{len(SALE_BUY)}機種</b>です。{_top_txt}</p>'
               + (f'<h2>今が買い：割引率ランキング（{len(SALE_BUY)}機種）</h2>{_sale_table(SALE_BUY)}' if SALE_BUY else
                  '<h2>今が買い：割引率ランキング</h2><p>今朝の価格では、条件を満たす機種はありませんでした。</p>')
-              + _how
+              + EV_HUB_HTML + _how
               + (f'<h2>上位{min(10, len(SALE_BUY))}機種のくわしい比較</h2>' + ''.join(_sale_card(i + 1, p) for i, p in enumerate(SALE_BUY[:10])) if SALE_BUY else '')
               + (f'<h2>値下がりしているけれど、過去にもっと安かった機種（{len(SALE_WAIT)}機種）</h2>'
                  '<p>いつもの売値よりは安いものの、過去のセールではさらに安く買えた機種です。急ぎでなければ、次のセールを待つ手もあります。</p>'
@@ -222,11 +231,13 @@ new_urls.append((_surl, CRAWL_DAY))
 
 # トップに出す告知（上位3機種）
 if not STALE and SALE_BUY:
-    SALE_TOP_BOX = (f'<style>{SALE_CSS}</style><div class="sbar"><b class="t">{_e(SEASON or "値下がり")}：本当に安いのはどれ？</b>'
+    SALE_TOP_BOX = (f'<style>{SALE_CSS}</style><div class="sbar">{EV_TOP_HTML}<b class="t">{_e(SEASON or "値下がり")}：本当に安いのはどれ？</b>'
                     f'　<span style="color:var(--ink2);font-size:12.5px">いつもの実売価格と過去最安で判定（{_md(CRAWL_DAY)}朝の楽天・価格.com価格）</span><ol>' +
                     ''.join(f'<li><a href="{SITE}/p/{p["_slug"]}/">{_e(p["_fn"])}</a> <span class="disc">−{_pct(p["_sale"]["disc"])}</span> '
                             f'{_yen(p["_sale"]["now"])}（{p["_sale"]["ppw"]}円/Wh）</li>' for p in SALE_BUY[:3]) +
                     f'</ol><a class="go" href="{_surl}">割引率ランキングを全部見る（{len(SALE_BUY)}機種） →</a></div>')
+elif EV_TOP_HTML:
+    SALE_TOP_BOX = f'<style>{SALE_CSS}</style><div class="sbar">{EV_TOP_HTML}<a class="go" href="{_surl}">セール情報と割引率ランキングを見る →</a></div>'
 else:
     SALE_TOP_BOX = ''
 print(f'SALE: 価格{CRAWL_DAY} 判定{_n_checked}機種 / 今が買い{len(SALE_BUY)} / 待ってもいい{len(SALE_WAIT)} / 照合除外{len(SALE_OUT)}' + (' ※データが古いので停止' if STALE else ''))
