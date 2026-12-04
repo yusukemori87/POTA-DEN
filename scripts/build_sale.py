@@ -175,6 +175,80 @@ except Exception as _ev_err:
     traceback.print_exc()
     print('SALE EVENTS: 特設ページの生成に失敗（/sale/ は特設ページなしで続行）:', _ev_err)
 
+# ---------- 主役枠「今回これ買っとけ！」 ----------
+# 推しの選び方：「今が買い」の中から、過去最安と同じかそれ以下・総合評価60点以上で、割引率がいちばん大きい1機種。
+# セット内容などを確かめきれていない機種は推しにしない（HERO_EXCLUDE に slug を書く。確かめたら外す）。
+HERO_EXCLUDE = {
+    'ecoflow-delta-pro-ultra',   # 楽天の当たり先が過去に揺れており、セット内容（バッテリー台数）未確認（2026-12-05）
+}
+HERO_MIN_SCORE = 60
+_hc = [p for p in SALE_BUY if p['_slug'] not in HERO_EXCLUDE]
+SALE_HERO = next((p for p in _hc if _score(p) >= HERO_MIN_SCORE and (p['_sale']['vs_low'] or 0) <= 0.001), None) or (_hc[0] if _hc else None)
+HERO_RULE = (f'推しの選び方：「今が買い」の中から、過去最安と同じかそれより安く、総合評価{HERO_MIN_SCORE}点以上で、'
+             'いつもの売値からの割引率がいちばん大きい機種を選んでいます（セット内容などを確かめきれていない機種は選びません）。')
+
+HERO_CSS = (
+ '.hero{position:relative;border:2.5px solid #E2531F;border-radius:18px;background:linear-gradient(135deg,#FFF4EC 0%,#FFFFFF 55%,#FFF8E6 100%);'
+ 'padding:0;margin:6px 0 18px;overflow:hidden;box-shadow:0 10px 30px -14px rgba(226,83,31,.45);color:#16191B}'
+ '.hero .hrib{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#E2531F,#F08A24);color:#fff;padding:9px 18px;'
+ 'font-weight:800;font-size:20px;letter-spacing:.02em}.hero .hrib small{font-size:12px;font-weight:600;opacity:.92;margin-left:auto}'
+ '.hero .hin{display:grid;grid-template-columns:260px 1fr;grid-template-areas:"ph inf" "ph mob";column-gap:24px;row-gap:4px;padding:20px 22px 20px;align-items:start}'
+ '.hero .hph{grid-area:ph;align-self:center}.hero .hinf{grid-area:inf}.hero .hmob{grid-area:mob}'
+ '.hero .hph{position:relative;background:#fff;border-radius:14px;border:1px solid #F1D9C9;aspect-ratio:1/1;display:grid;place-items:center}'
+ '.hero .hph img{width:88%;height:88%;object-fit:contain}'
+ '.hero .hoff{position:absolute;top:-10px;right:-10px;width:92px;height:92px;border-radius:50%;background:#C8331A;color:#fff;display:grid;place-items:center;'
+ 'text-align:center;line-height:1;font-weight:800;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);transform:rotate(8deg)}'
+ '.hero .hoff b{font-size:30px;font-family:var(--mono);letter-spacing:-.04em}.hero .hoff span{display:block;font-size:10.5px;margin-top:3px}'
+ '.hero h2.hnm{font-size:26px;margin:0 0 4px;padding:0;border:0;line-height:1.25}.hero h2.hnm a{color:inherit;text-decoration:none}'
+ '.hero .hspc{font-size:13px;color:#4C5459;margin:0 0 10px}'
+ '.hero .hpr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}'
+ '.hero .hpr .hnow{font-family:var(--mono);font-size:44px;font-weight:700;color:#C8331A;letter-spacing:-.03em;line-height:1}'
+ '.hero .hpr .hnow small{font-size:22px;margin-right:2px}.hero .hpr .hwas{font-size:14px;color:#7C858B}.hero .hpr .hwas s{font-family:var(--mono)}'
+ '.hero .hbdg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.hero .hbdg span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px}'
+ '.hero .hbdg .hg{background:#0E7C66;color:#fff}.hero .hbdg .hw{background:#fff;color:#0A5A4A;border:1.5px solid #0E7C66}.hero .hbdg .ho{background:#FFE7D6;color:#A63A12}'
+ '.hero .hbar{margin:6px 0 10px;font-size:11.5px;color:#4C5459}.hero .hbar .htr{position:relative;height:12px;border-radius:6px;background:#E4E7E9;margin:4px 0 3px}'
+ '.hero .hbar .hfl{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#F08A24,#C8331A)}'
+ '.hero .hbar .hlg{display:flex;justify-content:space-between}'
+ '.hero .hwhy{font-size:14.5px;line-height:1.75;margin:4px 0 12px}.hero .hwhy b{color:#C8331A}'
+ '.hero .hcta{display:flex;flex-wrap:wrap;gap:10px}.hero .hcta a{flex:1 1 200px;text-align:center;border-radius:12px;padding:13px 14px;font-weight:800;font-size:15px;text-decoration:none}'
+ '.hero .hcta .hb1{background:#C8331A;color:#fff;box-shadow:0 6px 14px -8px rgba(200,51,26,.9)}.hero .hcta .hb2{background:#fff;color:#16191B;border:1.5px solid #CBD1D5}'
+ '.hero .hft{font-size:11.5px;color:#7C858B;margin:10px 0 0;line-height:1.6}'
+ '@media(max-width:640px){.hero .hrib{font-size:17px;padding:8px 14px}.hero .hrib small{display:none}'
+ '.hero .hin{grid-template-columns:118px 1fr;grid-template-areas:"ph inf" "mob mob";column-gap:12px;row-gap:6px;padding:12px 12px 14px}.hero .hph{align-self:start}.hero .hoff{width:62px;height:62px;top:-8px;right:-8px}.hero .hoff b{font-size:19px}.hero .hoff span{font-size:8.5px}'
+ '.hero h2.hnm{font-size:19px}.hero .hspc{font-size:11.5px;margin-bottom:6px}.hero .hpr .hnow{font-size:32px}.hero .hpr .hnow small{font-size:17px}'
+ '.hero .hbdg{margin:6px 0}.hero .hbdg span{font-size:11px;padding:3px 8px}.hero .hwhy{font-size:13.5px;margin:2px 0 10px}.hero .hbar{display:none}'
+ '.hero .hcta a{padding:12px 10px;font-size:14px}}'
+ '@media(min-width:641px){.hero.cp .hin{grid-template-columns:170px 1fr}.hero.cp h2.hnm{font-size:21px}.hero.cp .hpr .hnow{font-size:36px}.hero.cp .hoff{width:74px;height:74px}.hero.cp .hoff b{font-size:23px}}'
+ '.art h1.sh{font-size:24px}@media(max-width:640px){.art h1.sh{font-size:19px;margin:2px 0 6px}}')
+
+def _hero(p, compact=False):
+    s = p['_sale']
+    t = p.get('tenno') or {}
+    img = IMG.get(str(p['_i'])) or (p.get('prices') or {}).get('image')
+    url = f"{SITE}/p/{p['_slug']}/"
+    v = s['vs_low'] or 0
+    low_txt = '過去最安を更新' if v < -0.01 else ('過去最安と同じ値段' if abs(v) <= 0.001 else f'過去最安とほぼ同じ（+{v * 100:.1f}%）')
+    why = (f'いつもの売値 {_yen(s["base"])} より<b>{_pct(s["disc"])}安く</b>、過去のセール最安値 {_yen(s["past_low"])} と'
+           + ('<b>同じ値段</b>' if abs(v) <= 0.001 else ('<b>より安い</b>' if v < 0 else '<b>ほぼ同じ</b>')) + 'です。'
+           + (f'{_e(t["best_for"])}に。' if t.get('best_for') else ''))
+    fill = max(5, min(100, round(s['now'] / s['base'] * 100)))
+    shop = (f'<a class="hb1" href="{_e(s["url"])}" rel="sponsored noopener" target="_blank">{s["label"]}で今の価格を見る →</a>' if s.get('url') else
+            f'<a class="hb1" href="{url}">価格を見る →</a>')
+    lead = f'<a class="hb2" href="{SITE}/{SALE_PATH}/">割引率ランキングを全部見る（{len(SALE_BUY)}機種）</a>' if compact else f'<a class="hb2" href="{url}">レビューと価格の推移を見る</a>'
+    return (f'<section class="hero{" cp" if compact else ""}" aria-label="今回これ買っとけ"><div class="hrib">今回これ買っとけ！<small>{_e(SEASON or "値下がり")}の推し・{_md(CRAWL_DAY)}朝の価格で判定</small></div>'
+            f'<div class="hin"><a class="hph" href="{url}">' + (f'<img src="{img}" alt="{_e(p["_fn"])}" width="240" height="240">' if img else
+            f'<b style="font-size:28px">{_fmt(p.get("capacity_wh"))}Wh</b>') +
+            f'<span class="hoff"><b>−{_pct(s["disc"])}</b><span>いつもの<br>売値より</span></span></a>'
+            f'<div class="hinf"><h2 class="hnm"><a href="{url}">{_e(p["_fn"])}</a></h2><div class="hspc">{_e(spec_line(p))}</div>'
+            f'<div class="hpr"><span class="hnow"><small>¥</small>{_fmt(s["now"])}</span><span class="hwas">いつもは <s>{_yen(s["base"])}</s></span></div>'
+            f'<div class="hbdg"><span class="hg">{low_txt}</span><span class="hw">総合評価 {_score(p)}点</span><span class="ho">{s["ppw"]}円/Wh</span></div></div>'
+            f'<div class="hmob">'
+            f'<div class="hbar"><div class="hlg"><span>今 {_yen(s["now"])}</span><span>いつもの売値 {_yen(s["base"])}</span></div>'
+            f'<div class="htr"><div class="hfl" style="width:{fill}%"></div></div></div>'
+            f'<p class="hwhy">{why}</p><div class="hcta">{shop}{lead}</div>'
+            f'<p class="hft">{s["label"]}の価格・{CRAWL_DAY[:4]}年{_md(CRAWL_DAY)} 朝6時ごろ取得。セール価格は変わることがあります。買う前に販売ページでご確認ください。'
+            + ('' if compact else f'<br>{HERO_RULE}') + '</p></div></div></section>')
+
 _sale_name = SEASON or '今週'
 SALE_H1 = f'{SEASON}　ポータブル電源 割引率ランキング（本当に安い順）' if SEASON else 'ポータブル電源 値下がりランキング（本当に安い順）'
 _surl = f'{SITE}/{SALE_PATH}/'
@@ -198,15 +272,18 @@ else:
     _top_txt = ''
     if SALE_BUY:
         p0 = SALE_BUY[0]
-        _top_txt = f'いま一番値下がり幅が大きいのは<b>{_e(p0["_fn"])}</b>で、いつもの売値より<b>{_pct(p0["_sale"]["disc"])}</b>安くなっています。'
+        _top_txt = (f'いちばんの推しは<b>{_e(SALE_HERO["_fn"])}</b>（いつもの売値より{_pct(SALE_HERO["_sale"]["disc"])}安く、過去最安と同水準）です。'
+                    if SALE_HERO else '')
     _sbody = (crumbs_html(_scr) + '<article class="art">'
-              f'<h1>{_e(SALE_H1)}</h1><div class="upd">最終更新：{TODAY}・ポタ電カタログ編集部</div>' + _fresh + (f'<div class="sbar">{EV_TOP_HTML}<a class="go" href="#sale-events">セールごとの特設ページ・次の予定 ↓</a></div>' if EV_TOP_HTML else '') +
+              f'<h1 class="sh">{_e(SALE_H1)}</h1>' + (_hero(SALE_HERO) if SALE_HERO else '') +
+              f'<div class="upd">最終更新：{TODAY}・ポタ電カタログ編集部</div>' + _fresh + (f'<div class="sbar">{EV_TOP_HTML}<a class="go" href="#sale-events">セールごとの特設ページ・次の予定 ↓</a></div>' if EV_TOP_HTML else '') +
               f'<p>{_e(_sale_name)}の「〇%OFF」をそのまま信じず、<b>ふだんの実売価格と過去のセール最安値</b>を物差しにして、本当に今が買いどきのポータブル電源だけを並べました。'
               f'掲載{N}機種のうち、毎日の価格記録がそろっている販売中の{_n_checked}機種をチェックし、条件を満たしたのは<b>{len(SALE_BUY)}機種</b>です。{_top_txt}</p>'
               + (f'<h2>今が買い：割引率ランキング（{len(SALE_BUY)}機種）</h2>{_sale_table(SALE_BUY)}' if SALE_BUY else
                  '<h2>今が買い：割引率ランキング</h2><p>今朝の価格では、条件を満たす機種はありませんでした。</p>')
               + EV_HUB_HTML + _how
-              + (f'<h2>上位{min(10, len(SALE_BUY))}機種のくわしい比較</h2>' + ''.join(_sale_card(i + 1, p) for i, p in enumerate(SALE_BUY[:10])) if SALE_BUY else '')
+              + (f'<h2>そのほかの「今が買い」</h2>' + ''.join(_sale_card(i + 1, p) for i, p in enumerate(SALE_BUY[:10]) if p is not SALE_HERO)
+                 if [p for p in SALE_BUY[:10] if p is not SALE_HERO] else '')
               + (f'<h2>値下がりしているけれど、過去にもっと安かった機種（{len(SALE_WAIT)}機種）</h2>'
                  '<p>いつもの売値よりは安いものの、過去のセールではさらに安く買えた機種です。急ぎでなければ、次のセールを待つ手もあります。</p>'
                  + _sale_table(SALE_WAIT[:15]) if SALE_WAIT else '')
@@ -226,16 +303,18 @@ if SALE_BUY:
                                       for i, p in enumerate(SALE_BUY)]})
 os.makedirs(os.path.join(ROOT, 'docs', SALE_PATH), exist_ok=True)
 open(os.path.join(ROOT, 'docs', SALE_PATH, 'index.html'), 'w', encoding='utf-8').write(
-    page(_stitle, _sdesc, _surl, f'<style>{SALE_CSS}</style>' + _sbody, _slds))
+    page(_stitle, _sdesc, _surl, f'<style>{SALE_CSS}{HERO_CSS}</style>' + _sbody, _slds))
 new_urls.append((_surl, CRAWL_DAY))
 
-# トップに出す告知（上位3機種）
+# トップに出す告知（推し1機種を主役枠で＋ほかの今が買い）
 if not STALE and SALE_BUY:
-    SALE_TOP_BOX = (f'<style>{SALE_CSS}</style><div class="sbar">{EV_TOP_HTML}<b class="t">{_e(SEASON or "値下がり")}：本当に安いのはどれ？</b>'
-                    f'　<span style="color:var(--ink2);font-size:12.5px">いつもの実売価格と過去最安で判定（{_md(CRAWL_DAY)}朝の楽天・価格.com価格）</span><ol>' +
-                    ''.join(f'<li><a href="{SITE}/p/{p["_slug"]}/">{_e(p["_fn"])}</a> <span class="disc">−{_pct(p["_sale"]["disc"])}</span> '
-                            f'{_yen(p["_sale"]["now"])}（{p["_sale"]["ppw"]}円/Wh）</li>' for p in SALE_BUY[:3]) +
-                    f'</ol><a class="go" href="{_surl}">割引率ランキングを全部見る（{len(SALE_BUY)}機種） →</a></div>')
+    _others = [p for p in SALE_BUY if p is not SALE_HERO][:3]
+    SALE_TOP_BOX = (f'<style>{SALE_CSS}{HERO_CSS}</style>' + (_hero(SALE_HERO, compact=True) if SALE_HERO else '') +
+                    (('<div class="sbar" style="margin-top:-6px">' + EV_TOP_HTML + ('<b class="t" style="display:block;margin-top:8px">ほかの「今が買い」</b>'
+                      f'　<span style="color:var(--ink2);font-size:12.5px">いつもの実売価格と過去最安で判定（{_md(CRAWL_DAY)}朝の楽天・価格.com価格）</span><ol>' +
+                      ''.join(f'<li><a href="{SITE}/p/{p["_slug"]}/">{_e(p["_fn"])}</a> <span class="disc">−{_pct(p["_sale"]["disc"])}</span> '
+                              f'{_yen(p["_sale"]["now"])}（{p["_sale"]["ppw"]}円/Wh）</li>' for p in _others) + '</ol>' if _others else '') +
+                      f'<a class="go" href="{_surl}">割引率ランキングを全部見る（{len(SALE_BUY)}機種） →</a></div>') if (_others or EV_TOP_HTML) else ''))
 elif EV_TOP_HTML:
     SALE_TOP_BOX = f'<style>{SALE_CSS}</style><div class="sbar">{EV_TOP_HTML}<a class="go" href="{_surl}">セール情報と割引率ランキングを見る →</a></div>'
 else:
