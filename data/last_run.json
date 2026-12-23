@@ -1,7 +1,7 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "products": 185,
- "rakuten_ok": 82,
+ "rakuten_ok": 84,
  "kakaku_ok": 50,
  "amazon_ok": 0,
  "rakuten_app_id_set": true,
@@ -21,6 +21,6 @@
  ],
  "discontinued": 40,
  "provisional": 3,
- "images_from_rakuten": 138,
+ "images_from_rakuten": 139,
  "paapi_set": false
 }
